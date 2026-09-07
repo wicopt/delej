@@ -29,6 +29,5 @@ CREATE TABLE IF NOT EXISTS friendships (
         REFERENCES app_user(user_id) ON DELETE CASCADE,
     CONSTRAINT friendships_initiator_fk FOREIGN KEY (initiator_id)
         REFERENCES app_user(user_id) ON DELETE CASCADE,
-    
 
 );
