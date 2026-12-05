@@ -5,6 +5,7 @@ const UserModel = require('../models/UserModel');
 const { createToken } = require("../middleware/jwtToken");
 // JSON endpoint для регистрации
 router.post("/", async (req, res) => {
+  console.log('start auth')
   let {
     username,
     name,

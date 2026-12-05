@@ -19,7 +19,7 @@ import mariia.ushakova.event_service.presentation.dto.responce.UserResponse;
 @RequiredArgsConstructor
 public class UserServiceClient {
     
-    @Value("${user.service.url:http://localhost:8080/api}")
+    @Value("${user.service.url:http://user-service:8080/api}")
     private String userServiceUrl;
     
     private final RestClient restClient;

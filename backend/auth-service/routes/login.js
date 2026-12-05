@@ -17,6 +17,8 @@ const login = async (username, password) => {
     }
 }
 router.post("/", async (req, res) => {
+
+    console.log('start login')
     let {
         email,
         password

@@ -4,12 +4,15 @@ services:
     build: ./backend/user-service
     expose:
       - "8080"
+    ports:
+      - "8080:8080"
+
     environment:
-      SPRING_DATASOURCE_URL: ${DATABASE_URL}
+      SPRING_DATASOURCE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@auth-db:5432/${USER_DB_NAME}
       SPRING_DATASOURCE_USERNAME: ${DB_USER}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
       # Или если используете HikariCP
-      SPRING_DATASOURCE_HIKARI_JDBC_URL: ${DATABASE_URL}
+      SPRING_DATASOURCE_HIKARI_JDBC_URL: postgresql://${DB_USER}:${DB_PASSWORD}@auth-db:5432/${USER_DB_NAME}
     develop:
       watch:
         - action: sync
@@ -28,6 +31,8 @@ services:
     build: ./backend/auth-service
     expose:
       - "3000"
+    ports:
+      - "3000:3000"
     environment:
       DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@auth-db:5432/${USER_DB_NAME}
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
@@ -82,27 +87,27 @@ services:
       - ./backend/db-init/init-auth:/docker-entrypoint-initdb.d
     networks:
       - internal  
-  frontend:
-      build: ./frontend
-      ports:
-        - "3000:3000"  # или 5173 для Vite, или 3000 для CRA
-      environment:
-        - REACT_APP_API_URL=http://localhost:8000/api   # URL бэкенда
-        - CHOKIDAR_USEPOLLING=true  # для hot-reload в Docker
-        - WATCHPACK_POLLING=true    # для webpack 5+
-      develop:
-        watch:
-          - action: sync
-            path: ./frontend
-            target: /app
-            ignore:
-              - node_modules/
-          - action: rebuild
-            path: ./frontend/package.json
-      depends_on:
-        - auth-service
-      networks:
-      - public
+  # frontend:
+  #     build: ./frontend
+  #     ports:
+  #       - "3000:3000"  # или 5173 для Vite, или 3000 для CRA
+  #     environment:
+  #       - REACT_APP_API_URL=http://localhost:8000/api   # URL бэкенда
+  #       - CHOKIDAR_USEPOLLING=true  # для hot-reload в Docker
+  #       - WATCHPACK_POLLING=true    # для webpack 5+
+  #     develop:
+  #       watch:
+  #         - action: sync
+  #           path: ./frontend
+  #           target: /app
+  #           ignore:
+  #             - node_modules/
+  #         - action: rebuild
+  #           path: ./frontend/package.json
+  #     depends_on:
+  #       - auth-service
+  #     networks:
+  #     - public
   # kong:
   #   image: kong:latest
   #   container_name: kong

@@ -14,7 +14,7 @@ down:
 	docker compose -f docker-compose.user.yaml down
 
 re:
-	docker compose -f docker-compose.user.yaml restart user-service auth-service kong
+	docker compose -f docker-compose.user.yaml restart user-service auth-service
 
 db:
 	docker exec -it delej-delej-db-1 psql -U delej -d user-db
