@@ -6,4 +6,6 @@ frontend/node_modules/
 Makefile
 .vscode
 mobile/
-.env
+docker-compose.auth.yaml
+.gitignore
+backend/
